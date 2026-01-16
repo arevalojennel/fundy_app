@@ -1,4 +1,4 @@
-# fundy
+# FUNDY: Funds, Simplified
 
 A new Flutter project.
 
