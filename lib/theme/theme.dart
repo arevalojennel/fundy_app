@@ -7,10 +7,10 @@ class FundyTheme {
   // LIGHT THEME — High Contrast, Warm, Readable
   // ======================================================
   static ThemeData get lightTheme {
-    const primary = Color(0xFFE6B93C); // confident warm yellow
-    const secondary = Color(0xFF6FBF4A);
-    const background = Color(0xFFECEBE6); // darker canvas
-    const surface = Color(0xFFFFFFFF); // clean cards
+    const primary = Color(0xFFC89F2D); // NEW PRIMARY (warm gold)
+    const secondary = Color(0xFF6FBF4A); // supportive green
+    const background = Color(0xFFECEBE6); // warm canvas
+    const surface = Color(0xFFFFFFFF);
     const surfaceVariant = Color(0xFFF3F1EA);
     const onSurface = Color(0xFF1A1A1A);
     const onSurfaceVariant = Color(0xFF5C5C5C);
@@ -36,6 +36,7 @@ class FundyTheme {
         onSurfaceVariant: onSurfaceVariant,
         outline: outline,
         error: Color(0xFFB3261E),
+        onError: Colors.white,
       ),
 
       // ---------------- App Bar ----------------
@@ -44,6 +45,7 @@ class FundyTheme {
         foregroundColor: onSurface,
         elevation: 0,
         centerTitle: false,
+        iconTheme: IconThemeData(color: onSurface),
       ),
 
       // ---------------- Cards ----------------
@@ -74,7 +76,7 @@ class FundyTheme {
 
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: onSurface,
+          foregroundColor: primary,
           side: const BorderSide(color: outline),
           padding: const EdgeInsets.symmetric(vertical: 18),
           shape: RoundedRectangleBorder(
@@ -149,8 +151,8 @@ class FundyTheme {
   // DARK THEME — Charcoal, Neon Accent, Focused
   // ======================================================
   static ThemeData get darkTheme {
-    const primary = Color(0xFFE8FF3F);
-    const secondary = Color(0xFF7ACB59);
+    const primary = Color(0xFFE6B93C); // NEW PRIMARY
+    const secondary = Color(0xFFC89E2F); // Muted gold companion
     const background = Color(0xFF141414);
     const surface = Color(0xFF1C1C1C);
     const surfaceVariant = Color(0xFF262626);
@@ -163,6 +165,7 @@ class FundyTheme {
       brightness: Brightness.dark,
       fontFamily: _fontFamily,
       scaffoldBackgroundColor: background,
+
       colorScheme: const ColorScheme.dark(
         primary: primary,
         onPrimary: Colors.black,
@@ -176,13 +179,19 @@ class FundyTheme {
         onSurfaceVariant: onSurfaceVariant,
         outline: outline,
         error: Color(0xFFFFB4AB),
+        onError: Colors.black,
       ),
+
+      // APP BAR
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         foregroundColor: onSurface,
         elevation: 0,
         centerTitle: false,
+        iconTheme: IconThemeData(color: onSurface),
       ),
+
+      // CARDS
       cardTheme: CardTheme(
         color: surface,
         elevation: 0,
@@ -190,6 +199,8 @@ class FundyTheme {
           borderRadius: BorderRadius.circular(24),
         ),
       ),
+
+      // PRIMARY BUTTONS
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: primary,
@@ -200,15 +211,16 @@ class FundyTheme {
             borderRadius: BorderRadius.circular(24),
           ),
           textStyle: const TextStyle(
-            // Add this textStyle to match light theme
             fontSize: 16,
             fontWeight: FontWeight.w600,
           ),
         ),
       ),
+
+      // OUTLINED BUTTONS
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: onSurface,
+          foregroundColor: primary,
           side: const BorderSide(color: outline),
           padding: const EdgeInsets.symmetric(vertical: 18),
           shape: RoundedRectangleBorder(
@@ -216,8 +228,9 @@ class FundyTheme {
           ),
         ),
       ),
+
+      // INPUTS
       inputDecorationTheme: InputDecorationTheme(
-        // Add this inputDecorationTheme to match light theme
         filled: true,
         fillColor: surfaceVariant,
         contentPadding: const EdgeInsets.all(16),
@@ -232,10 +245,14 @@ class FundyTheme {
         labelStyle: const TextStyle(color: onSurfaceVariant),
         hintStyle: const TextStyle(color: onSurfaceVariant),
       ),
+
+      // DIVIDERS
       dividerTheme: const DividerThemeData(
         color: outline,
         thickness: 1,
       ),
+
+      // TEXT
       textTheme: const TextTheme(
         displaySmall: TextStyle(
           fontSize: 36,
@@ -253,7 +270,6 @@ class FundyTheme {
           color: onSurface,
         ),
         titleMedium: TextStyle(
-          // Add this to match light theme
           fontSize: 16,
           fontWeight: FontWeight.w500,
           color: onSurface,
@@ -267,7 +283,6 @@ class FundyTheme {
           color: onSurfaceVariant,
         ),
         labelLarge: TextStyle(
-          // Add this to match light theme
           fontSize: 14,
           fontWeight: FontWeight.w600,
           color: onSurface,

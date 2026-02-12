@@ -19,7 +19,9 @@ void main() async {
       overrides: [
         // Override with actual repository
         repositoryProvider.overrideWithValue(
-          TransactionRepository(StorageRepository()),
+          TransactionRepository(
+            StorageRepository(),
+          ),
         ),
       ],
       child: const MyApp(),

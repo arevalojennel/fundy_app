@@ -1,6 +1,7 @@
 // lib/providers/theme_provider.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 enum ThemeModeType {
   light('Light'),
@@ -12,10 +13,43 @@ enum ThemeModeType {
 }
 
 class ThemeNotifier extends StateNotifier<ThemeModeType> {
-  ThemeNotifier() : super(ThemeModeType.system);
+  ThemeNotifier() : super(ThemeModeType.system) {
+    // Load saved theme when initializing
+    _loadSavedTheme();
+  }
 
-  void setTheme(ThemeModeType theme) {
+  // Key for SharedPreferences
+  static const String _themeKey = 'selected_theme';
+
+  Future<void> _loadSavedTheme() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final savedTheme = prefs.getString(_themeKey);
+
+      if (savedTheme != null) {
+        // Find the matching enum value
+        final theme = ThemeModeType.values.firstWhere(
+          (e) => e.toString() == savedTheme,
+          orElse: () => ThemeModeType.system,
+        );
+        state = theme;
+      }
+    } catch (e) {
+      // If there's an error, keep the default theme
+      print('Error loading saved theme: $e');
+    }
+  }
+
+  Future<void> setTheme(ThemeModeType theme) async {
     state = theme;
+
+    // Save to SharedPreferences
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_themeKey, theme.toString());
+    } catch (e) {
+      print('Error saving theme: $e');
+    }
   }
 
   ThemeMode get materialThemeMode {
@@ -44,4 +78,11 @@ final materialThemeModeProvider = Provider<ThemeMode>((ref) {
     case ThemeModeType.system:
       return ThemeMode.system;
   }
+});
+
+// Optional: Provider to check if theme is loading
+final themeLoadingProvider = Provider<bool>((ref) {
+  // Initially true until theme is loaded
+  // You can add loading logic if needed
+  return false;
 });
